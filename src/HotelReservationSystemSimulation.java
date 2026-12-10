@@ -130,7 +130,7 @@ public class HotelReservationSystemSimulation {
                             System.out.println("     room type: Suite\n" +
                                     "     total rooms:     5\n" +
                                     "     available rooms: " + countAvailable(suiteRooms) + "\n" +
-                                    "     price per night: @ ₱8,000/night");
+                                    "     price per night: ₱8,000/night");
                             break;
                     }
                     System.out.print("     press any key to continue, press '0' to end: ");
@@ -169,7 +169,7 @@ public class HotelReservationSystemSimulation {
                             System.out.println("     room type: Suite\n" +
                                     "     total rooms:     5\n" +
                                     "     available rooms: " + countAvailable(suiteRooms) + "\n" +
-                                    "     price per night: @ ₱8,000/night");
+                                    "     price per night: ₱8,000/night");
                             daysBooked = choices("     Input number of days to be booked: ",1, 10,"      Invalid! Please input number of days to be booked: ");
                             indexAvailable = newReservation(daysBooked, 3);
                             System.out.println(indexAvailable==-1 ? "     No Available Rooms" : "     Available Room at "+suiteRooms[indexAvailable][0]);
@@ -216,10 +216,10 @@ public class HotelReservationSystemSimulation {
                         if (selectedRooms[i][0].equalsIgnoreCase(roomNumber)) {
                             found = true;
                             if (selectedRooms[i][1].equals("Occupied")) {
-                                System.out.println("Room is already occupied!");
+                                System.out.println("     Room is already occupied!");
                             } else if (selectedRooms[i][1].equals("Booked")) {
-                                System.out.println("Room Price: ₱" + roomPrice);
-                                System.out.print("Enter Payment: ₱");
+                                System.out.println("     Room Price: ₱" + roomPrice);
+                                System.out.print("     Enter Payment: ₱");
                                 double payment = Double.parseDouble(keyboard.nextLine());
 
                                 if (payment >= roomPrice) {
