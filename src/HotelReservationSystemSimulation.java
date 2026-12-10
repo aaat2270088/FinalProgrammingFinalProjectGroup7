@@ -141,7 +141,7 @@ public class HotelReservationSystemSimulation {
                     System.out.println();
                     System.out.print("     Input Guest Name: ");
                     String guestName = keyboard.nextLine();
-                    switch (choices("Which room type would you like to book? (1: Standard, 2: Deluxe, 3: Suite): ", 1, 3, "     Please enter: 1 for Standard,2 for Deluxe,3 for Suite")) {
+                    switch (choices("     Which room type would you like to book? (1: Standard, 2: Deluxe, 3: Suite): ", 1, 3, "     Please enter: 1 for Standard,2 for Deluxe,3 for Suite")) {
                         case 1:
                             displayRoomAvailability(standardRooms);
                             System.out.println("     room type: Standard\n" +
