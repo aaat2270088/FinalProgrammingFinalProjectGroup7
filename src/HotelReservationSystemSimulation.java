@@ -182,9 +182,7 @@ public class HotelReservationSystemSimulation {
                 case 3:
                     System.out.println();
                     int roomType = choices(
-                            "     Select Room Type (1: Standard, 2: Deluxe, 3: Suite): ",
-                            1, 3,
-                            "     Invalid room type!");
+                            "     Select Room Type (1: Standard, 2: Deluxe, 3: Suite): ",1,3,"     Invalid room type!");
                     String[][] selectedRooms;
                     int roomPrice;
 
@@ -204,45 +202,8 @@ public class HotelReservationSystemSimulation {
                             roomPrice = 8000;
                             break;
                     }
-
+                    checkIn(selectedRooms, roomPrice);
                     displayRoomAvailability(selectedRooms);
-
-                    System.out.print("     Input Room Number: ");
-                    String roomNumber = keyboard.nextLine();
-
-                    boolean found = false;
-
-                    for (int i = 0; i < selectedRooms.length; i++) {
-                        if (selectedRooms[i][0].equalsIgnoreCase(roomNumber)) {
-                            found = true;
-                            if (selectedRooms[i][1].equals("Occupied")) {
-                                System.out.println("     Room is already occupied!");
-                            } else if (selectedRooms[i][1].equals("Booked")) {
-                                System.out.println("     Room Price: ₱" + roomPrice);
-                                System.out.print("     Enter Payment: ₱");
-                                double payment = Double.parseDouble(keyboard.nextLine());
-
-                                if (payment >= roomPrice) {
-                                    selectedRooms[i][1] = "Occupied";
-                                    System.out.println("     Payment Successful!");
-                                    System.out.println("     Check-In Successful!");
-                                    System.out.println("     Room " + roomNumber
-                                            + " is now occupied.");
-                                    System.out.println("     Change: ₱"
-                                            + (payment - roomPrice));
-                                } else {
-                                    System.out.println("     Payment Failed!");
-                                    System.out.println("     Insufficient payment.");
-                                }
-                            } else {
-                                System.out.println("     Room has no reservation!");
-                            }
-                            break;
-                        }
-                    }
-                    if (!found) {
-                        System.out.println("     Room number not found!");
-                    }
                     break;
                 case 4:
                     System.out.println();
@@ -489,5 +450,43 @@ public class HotelReservationSystemSimulation {
         for (int c = 1; c <= 10; c++) rooms[row][c] = "";
 
         System.out.println("     Check-Out Complete. Room " + rooms[row][0] + " is now available.");
+    }
+    public static void checkIn (String[][] selectedRooms, int roomPrice) {
+        System.out.print("     Input Room Number: ");
+        String roomNumber = keyboard.nextLine();
+
+        boolean found = false;
+
+        for (int i = 0; i < selectedRooms.length; i++) {
+            if (selectedRooms[i][0].equalsIgnoreCase(roomNumber)) {
+                found = true;
+                if (selectedRooms[i][1].equals("Occupied")) {
+                    System.out.println("     Room is already occupied!");
+                } else if (selectedRooms[i][1].equals("Booked")) {
+                    System.out.println("     Room Price: ₱" + roomPrice);
+                    System.out.print("     Enter Payment: ₱");
+                    double payment = Double.parseDouble(keyboard.nextLine());
+
+                    if (payment >= roomPrice) {
+                        selectedRooms[i][1] = "Occupied";
+                        System.out.println("     Payment Successful!");
+                        System.out.println("     Check-In Successful!");
+                        System.out.println("     Room " + roomNumber
+                                + " is now occupied.");
+                        System.out.println("     Change: ₱"
+                                + (payment - roomPrice));
+                    } else {
+                        System.out.println("     Payment Failed!");
+                        System.out.println("     Insufficient payment.");
+                    }
+                } else {
+                    System.out.println("     Room has no reservation!");
+                }
+                break;
+            }
+        }
+        if (!found) {
+            System.out.println("     Room number not found!");
+        }
     }
 }
